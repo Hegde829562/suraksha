@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>What To Do Now</h1>
+<p class="muted">If you’ve been targeted or lost money, act quickly.</p>
+
+<form id="report-form" class="report-form">
+  <label>How did it happen?
+    <select name="channel" required>
+      <option value="UPI">UPI</option>
+      <option value="SMS">SMS</option>
+      <option value="Call">Phone Call</option>
+      <option value="Email">Email</option>
+      <option value="WhatsApp">WhatsApp</option>
+      <option value="Other">Other</option>
+    </select>
+  </label>
+
+  <label>Any financial loss?
+    <select name="loss" required>
+      <option value="no">No</option>
+      <option value="yes">Yes</option>
+    </select>
+  </label>
+
+  <label>Your State/UT (for local cyber cell):
+    <input type="text" name="state" placeholder="e.g., Maharashtra" />
+  </label>
+
+  <button type="submit" class="button">Get Next Steps</button>
+</form>
+
+<div id="next-steps" class="card" hidden></div>
+
+<div class="pro-tip">
+  <strong>Emergency (Financial Fraud):</strong> Call <code>1930</code> and report at <code>cybercrime.gov.in</code>.
+</div>
+{% endblock %}

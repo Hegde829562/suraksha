@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Scam Simulator</h1>
+<p class="muted">Spot the red flags. Click anything suspicious.</p>
+
+<div class="simulator">
+  <div class="sim-scenario" data-type="sms">
+    <h3>SMS</h3>
+    <div class="bubble">
+      <strong>[Bank Notice]</strong> Your account will be blocked in 30 mins. Update KYC now: bit.ly/kyc-update
+    </div>
+    <button class="flag" data-correct="true">Flag: Short link + urgency</button>
+    <button class="flag" data-correct="false">Looks safe</button>
+  </div>
+
+  <div class="sim-scenario" data-type="email">
+    <h3>Email</h3>
+    <div class="email-card">
+      <div>From: support@hdfcbakn.co.in</div>
+      <div>Subject: Refund via QR</div>
+      <p>Scan attached QR to get ₹4,500 refund.</p>
+    </div>
+    <button class="flag" data-correct="true">Flag: Misspelled domain + QR refund</button>
+    <button class="flag" data-correct="false">Proceed</button>
+  </div>
+
+  <div class="sim-scenario" data-type="whatsapp">
+    <h3>WhatsApp</h3>
+    <div class="bubble">
+      <strong>[Unknown +91 98XXXXXX]</strong> Hi uncle, urgent! Please pay this UPI ID now: pay@upi-refund
+    </div>
+    <button class="flag" data-correct="true">Flag: New number + pressure + pay request</button>
+    <button class="flag" data-correct="false">Pay quickly</button>
+  </div>
+</div>
+
+<div id="sim-result" class="notice" hidden></div>
+{% endblock %}

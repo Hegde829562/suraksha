@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Simple, relatable cyber safety for everyone</h1>
+  <p>Select who you are, get tailored tips, short lessons, and quick quizzes.</p>
+
+  <form class="persona-form" action="{{ url_for('learn') }}" method="get">
+    <label for="persona">I am a:</label>
+    <select name="persona" id="persona">
+      <option value="student">Student</option>
+      <option value="professional">Professional</option>
+      <option value="homemaker">Homemaker</option>
+      <option value="rural">Rural User</option>
+      <option value="senior">Senior Citizen</option>
+    </select>
+    <button type="submit">Start Learning</button>
+  </form>
+</section>
+
+<section class="tips">
+  <h2>Rapid Tips</h2>
+  <ul id="rapid-tips"></ul>
+</section>
+
+<section class="grid">
+  <a class="card" href="{{ url_for('simulate') }}">
+    <h3>Scam Simulator</h3>
+    <p>Practice spotting red flags in mock SMS, emails, and calls.</p>
+  </a>
+  <a class="card" href="{{ url_for('quiz') }}">
+    <h3>Quick Quiz</h3>
+    <p>Test your knowledge in 2 minutes.</p>
+  </a>
+  <a class="card" href="{{ url_for('report') }}">
+    <h3>What To Do Now</h3>
+    <p>Victim or suspicious activity? Clear next steps for India.</p>
+  </a>
+</section>
+{% endblock %}

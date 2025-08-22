@@ -1,0 +1,96 @@
+{
+  "topics": [
+    {
+      "id": "upi",
+      "title": "UPI & Payment Scams",
+      "red_flags": [
+        "QR codes sent by strangers to 'receive' money",
+        "Requests to share UPI PIN/OTP",
+        "Payment links that open non-bank pages"
+      ],
+      "tips": [
+        {
+          "text": "Never scan a QR to receive money—QR codes are for paying.",
+          "audience": ["all"]
+        },
+        {
+          "text": "Use per-transaction limits; keep a low daily cap for UPI.",
+          "audience": ["professional", "student", "senior", "homemaker", "rural"]
+        },
+        {
+          "text": "Verify beneficiary name before paying; stop if it looks off.",
+          "audience": ["all"]
+        }
+      ]
+    },
+    {
+      "id": "otp",
+      "title": "OTP & Phishing Calls",
+      "red_flags": [
+        "Unknown callers asking for OTPs or card CVV",
+        "Urgent threats like 'account blocked in 30 minutes'"
+      ],
+      "tips": [
+        {
+          "text": "No bank/UPI app will ask for your OTP. Ever.",
+          "audience": ["all"]
+        },
+        {
+          "text": "If pressured, hang up and call the official number from the app/website.",
+          "audience": ["senior", "homemaker", "rural", "professional"]
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "Identity Theft & KYC Traps",
+      "red_flags": [
+        "KYC update links from SMS/WhatsApp",
+        "PAN/Aadhaar upload requests on unknown sites"
+      ],
+      "tips": [
+        {
+          "text": "Update KYC only inside the official app or at the branch/authorized portal.",
+          "audience": ["all"]
+        },
+        {
+          "text": "Mask documents before sharing (blur full Aadhaar/PAN).",
+          "audience": ["professional", "student"]
+        }
+      ]
+    }
+  ],
+  "quizzes": {
+    "all": [
+      {
+        "q": "A stranger sends a QR to 'refund' your money. What do you do?",
+        "options": ["Scan to check", "Ignore/report", "Share UPI PIN to confirm", "Call them back"],
+        "answer": 1
+      },
+      {
+        "q": "A caller claims to be from your bank and asks for an OTP. Correct action?",
+        "options": ["Tell OTP quickly", "Hang up & call bank’s official number", "Text OTP instead", "Share last 6 digits of card"],
+        "answer": 1
+      },
+      {
+        "q": "You receive a KYC update link via SMS. Best step?",
+        "options": ["Open and update", "Forward to friends", "Update only from official app/site", "Ignore forever"],
+        "answer": 2
+      }
+    ],
+    "senior": [
+      {
+        "q": "Grandchild asks for urgent money via new WhatsApp number. You should…",
+        "options": ["Send immediately", "Verify by calling known number/family first", "Share OTP to verify", "Click any link they send"],
+        "answer": 1
+      }
+    ]
+  },
+  "rapid_tips": [
+    "Lock your SIM with a PIN in settings.",
+    "Enable 2FA on email, bank, and social media.",
+    "Use different passwords; store in a password manager.",
+    "Set low daily limits for UPI and netbanking.",
+    "Keep device OS and apps updated."
+  ]
+}

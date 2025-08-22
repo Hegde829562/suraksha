@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Learn: Tailored for {{ persona|title }}</h1>
+<p class="muted">Bite-sized lessons. Look for red flags and do the right thing fast.</p>
+
+<div class="topics">
+  {% for t in topics %}
+  <article class="topic">
+    <h2>{{ t.title }}</h2>
+    <details open>
+      <summary>Common Red Flags</summary>
+      <ul>
+        {% for rf in t.red_flags %}
+        <li>{{ rf }}</li>
+        {% endfor %}
+      </ul>
+    </details>
+
+    <details open>
+      <summary>Do This</summary>
+      <ul>
+        {% for tip in t.tips_filtered %}
+        <li>{{ tip.text }}</li>
+        {% endfor %}
+      </ul>
+    </details>
+  </article>
+  {% endfor %}
+</div>
+
+<div class="cta-row">
+  <a class="button" href="{{ url_for('simulate') }}">Try Simulations</a>
+  <a class="button outline" href="{{ url_for('quiz', persona=persona) }}">Take a Quick Quiz</a>
+</div>
+{% endblock %}
+
