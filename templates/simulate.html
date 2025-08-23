@@ -1,38 +1,163 @@
+
 {% extends "base.html" %}
+
 {% block content %}
-<h1>Scam Simulator</h1>
+  <style>
+  /* Page Title */
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #2563eb;
+    margin-bottom: 10px;
+  }
+  .muted {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 30px;
+  }
+
+  /* Simulator Layout */
+  .simulator {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+  }
+
+  .sim-scenario {
+    background: #f9fafb;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+  }
+  .sim-scenario:hover {
+    transform: translateY(-4px);
+  }
+
+  .sim-scenario h3 {
+    margin-top: 0;
+    color: #0f172a;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  /* Message bubbles */
+  .bubble, .email-card {
+    background: #3496d7;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .email-card {
+    background: #4cafdd;
+  }
+
+  /* Buttons */
+  .flag {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .flag[data-correct="true"] {
+    background: #4ade80;
+    color: #fff;
+  }
+  .flag[data-correct="true"]:hover {
+    background: #22c55e;
+    transform: translateY(-2px);
+  }
+  .flag[data-correct="false"] {
+    background: #f87171;
+    color: #fff;
+  }
+  .flag[data-correct="false"]:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+  }
+
+  /* Result notice */
+  #sim-result {
+    margin-top: 30px;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: none;
+  }
+  #sim-result.success {
+    background: #bbf7d0;
+    color: #166534;
+  }
+  #sim-result.error {
+    background: #fecaca;
+    color: #991b1b;
+  }
+</style>
+
+<h1>🎭 Scam Simulator</h1>
 <p class="muted">Spot the red flags. Click anything suspicious.</p>
 
 <div class="simulator">
+  <!-- SMS -->
   <div class="sim-scenario" data-type="sms">
-    <h3>SMS</h3>
+    <h3>📱 SMS</h3>
     <div class="bubble">
       <strong>[Bank Notice]</strong> Your account will be blocked in 30 mins. Update KYC now: bit.ly/kyc-update
     </div>
-    <button class="flag" data-correct="true">Flag: Short link + urgency</button>
-    <button class="flag" data-correct="false">Looks safe</button>
+    <button class="flag" data-correct="true">✅ Flag: Short link + urgency</button>
+    <button class="flag" data-correct="false">❌ Looks safe</button>
   </div>
 
+  <!-- Email -->
   <div class="sim-scenario" data-type="email">
-    <h3>Email</h3>
+    <h3>📧 Email</h3>
     <div class="email-card">
-      <div>From: support@hdfcbakn.co.in</div>
-      <div>Subject: Refund via QR</div>
+      <div><strong>From:</strong> support@hdfcbakn.co.in</div>
+      <div><strong>Subject:</strong> Refund via QR</div>
       <p>Scan attached QR to get ₹4,500 refund.</p>
     </div>
-    <button class="flag" data-correct="true">Flag: Misspelled domain + QR refund</button>
-    <button class="flag" data-correct="false">Proceed</button>
+    <button class="flag" data-correct="true">✅ Flag: Misspelled domain + QR refund</button>
+    <button class="flag" data-correct="false">❌ Proceed</button>
   </div>
 
+  <!-- WhatsApp -->
   <div class="sim-scenario" data-type="whatsapp">
-    <h3>WhatsApp</h3>
+    <h3>💬 WhatsApp</h3>
     <div class="bubble">
       <strong>[Unknown +91 98XXXXXX]</strong> Hi uncle, urgent! Please pay this UPI ID now: pay@upi-refund
     </div>
-    <button class="flag" data-correct="true">Flag: New number + pressure + pay request</button>
-    <button class="flag" data-correct="false">Pay quickly</button>
+    <button class="flag" data-correct="true">✅ Flag: New number + pressure + pay request</button>
+    <button class="flag" data-correct="false">❌ Pay quickly</button>
   </div>
 </div>
 
-<div id="sim-result" class="notice" hidden></div>
-{% endblock %}
+<div id="sim-result"></div>
+
+<script>
+  // Simple JS feedback
+  document.querySelectorAll(".flag").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const result = document.getElementById("sim-result");
+      result.style.display = "block";
+      if (btn.dataset.correct === "true") {
+        result.textContent = "🎉 Correct! That was a scam red flag!";
+        result.className = "success";
+      } else {
+        result.textContent = "⚠ Oops! That was unsafe. Be more careful.";
+        result.className = "error";
+      }
+    });
+  });
+</script>
+
+{% endblock %}
