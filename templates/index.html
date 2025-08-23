@@ -1,39 +1,144 @@
 {% extends "base.html" %}
 {% block content %}
+
+<style>
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, #4ade80, #60a5fa);
+    padding: 60px 30px;
+    border-radius: 16px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    margin-bottom: 30px;
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+  }
+
+  /* Persona Form */
+  .persona-form {
+    margin-top: 20px;
+  }
+  .persona-form select {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    margin-right: 10px;
+  }
+  .persona-form button {
+    background: #facc15;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .persona-form button:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+  }
+
+  /* Tips Section */
+  .tips {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 16px;
+    margin: 30px 0;
+    color: #f9fafb;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  }
+  .tips h2 {
+    margin-bottom: 15px;
+    color: #60a5fa;
+  }
+  .tips ul {
+    list-style: none;
+    padding: 0;
+  }
+  .tips ul li {
+    background: #334155;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  /* Grid Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+  }
+  .card {
+    background: #f9fafb;
+    color: #0f172a;
+    padding: 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s, background 0.3s;
+  }
+  .card h3 {
+    margin-top: 0;
+    color: #2563eb;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    background: #e0f2fe;
+  }
+</style>
+
+<!-- Hero Section -->
 <section class="hero">
-  <h1>Simple, relatable cyber safety for everyone</h1>
+  <h1>🌐 Simple, relatable cyber safety for everyone</h1>
   <p>Select who you are, get tailored tips, short lessons, and quick quizzes.</p>
 
   <form class="persona-form" action="{{ url_for('learn') }}" method="get">
     <label for="persona">I am a:</label>
     <select name="persona" id="persona">
-      <option value="student">Student</option>
-      <option value="professional">Professional</option>
-      <option value="homemaker">Homemaker</option>
-      <option value="rural">Rural User</option>
-      <option value="senior">Senior Citizen</option>
+      <option value="student">🎓 Student</option>
+      <option value="professional">💼 Professional</option>
+      <option value="homemaker">🏠 Homemaker</option>
+      <option value="rural">🌾 Rural User</option>
+      <option value="senior">👵 Senior Citizen</option>
     </select>
-    <button type="submit">Start Learning</button>
+    <button type="submit">🚀 Start Learning</button>
   </form>
 </section>
 
+<!-- Tips Section -->
 <section class="tips">
-  <h2>Rapid Tips</h2>
-  <ul id="rapid-tips"></ul>
+  <h2>⚡ Rapid Tips</h2>
+  <ul id="rapid-tips">
+    <li>Never share your OTP with anyone.</li>
+    <li>Check URLs before clicking on links.</li>
+    <li>Enable 2-factor authentication on apps.</li>
+  </ul>
 </section>
 
+<!-- Grid of Cards -->
 <section class="grid">
   <a class="card" href="{{ url_for('simulate') }}">
-    <h3>Scam Simulator</h3>
+    <h3>🎭 Scam Simulator</h3>
     <p>Practice spotting red flags in mock SMS, emails, and calls.</p>
   </a>
   <a class="card" href="{{ url_for('quiz') }}">
-    <h3>Quick Quiz</h3>
-    <p>Test your knowledge in 2 minutes.</p>
+    <h3>📝 Quick Quiz</h3>
+    <p>Test your knowledge in just 2 minutes.</p>
   </a>
   <a class="card" href="{{ url_for('report') }}">
-    <h3>What To Do Now</h3>
+    <h3>🚨 What To Do Now</h3>
     <p>Victim or suspicious activity? Clear next steps for India.</p>
   </a>
 </section>
-{% endblock %}
+
+{% endblock %}

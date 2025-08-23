@@ -3,10 +3,10 @@ import json
 import os
 from datetime import datetime
 
-app = Flask(__name__)
+app = Flask(_name_)
 
 # --- Load lessons on startup ---
-CONTENT_PATH = os.path.join(os.path.dirname(__file__), "content", "lesson.json")
+CONTENT_PATH = os.path.join(os.path.dirname(_file_), "content", "lessons.json")
 with open(CONTENT_PATH, "r", encoding="utf-8") as f:
     LESSONS = json.load(f)
 
@@ -84,5 +84,5 @@ def api_report_scam():
 def not_found(e):
     return render_template("base.html", content="<div class='prose'><h2>404</h2><p>Page not found.</p></div>"), 404
 
-if __name__ == "__main__":
+if _name_ == "_main_":
     app.run(debug=True)

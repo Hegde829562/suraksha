@@ -3,13 +3,116 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Suraksha: Cyber Safety for Everyone</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <title>🛡 Suraksha: Cyber Safety for Everyone</title>
   <meta name="description" content="Learn to spot, prevent, and respond to cyber frauds in India.">
+
+  <!-- 🎨 Inline colorful styles -->
+  <style>
+    :root {
+      --primary: #4ade80;   /* green */
+      --secondary: #60a5fa; /* blue */
+      --danger: #f87171;    /* red */
+      
+      --dark: #0f172a;      /* navy */
+      --light: #f9fafb;     /* white-ish */
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: var(--light);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+    .site-header .brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .site-header nav a {
+      margin: 0 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+    }
+    .site-header nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      color: #fff;
+      font-weight: 500;
+      margin-top: 40px;
+      border-radius: 12px 12px 0 0;
+    }
+
+    /* Buttons */
+    .button {
+      background: var(--primary);
+      color: var(--dark);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      background: #22c55e;
+    }
+    .button.outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 10px 0;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      display: block;
+      color: var(--light);
+    }
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    /* Links */
+    a { color: var(--secondary); font-weight: 500; }
+    a:hover { color: var(--primary); }
+  </style>
 </head>
+
 <body>
+  <!-- Header with gradient -->
   <header class="site-header">
-    <div class="brand">🛡️ Suraksha</div>
+    <div class="brand">🛡 Suraksha</div>
     <nav>
       <a href="{{ url_for('home') }}">Home</a>
       <a href="{{ url_for('learn') }}">Learn</a>
@@ -19,12 +122,14 @@
     </nav>
   </header>
 
+  <!-- Main content -->
   <main class="container">
     {% block content %}{% endblock %}
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <div>Made for awareness & education • India-focused</div>
+    <p>💡 Made for awareness & education • India-focused</p>
   </footer>
 
   <script src="{{ url_for('static', filename='main.js') }}" defer></script>
